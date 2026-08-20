@@ -2,88 +2,39 @@
 <html lang="fa" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ویترین بازی‌های امیرعلی</title>
+    <title>سایت امیرعلی</title>
     <style>
-        :root {
-            --bg-color: #0a0a0c;
-            --card-bg: #16161a;
-            --accent-color: #00f2ff;
-            --text-color: #e1e1e6;
-        }
-
-        body {
-            background-color: var(--bg-color);
-            color: var(--text-color);
-            font-family: 'Tahoma', sans-serif;
-            margin: 0;
-            padding: 20px;
-        }
-
-        header {
-            text-align: center;
-            padding: 50px 0;
-        }
-
-        h1 { color: var(--accent-color); font-size: 2.5rem; }
-
-        .game-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 30px;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        .game-card {
-            background: var(--card-bg);
-            border: 1px solid #333;
-            border-radius: 15px;
-            padding: 20px;
-            transition: transform 0.3s, border-color 0.3s;
-            text-align: center;
-        }
-
-        .game-card:hover {
-            transform: translateY(-10px);
-            border-color: var(--accent-color);
-        }
-
-        .game-card h2 { margin-top: 0; }
-
-        .btn-play {
-            display: inline-block;
-            background: var(--accent-color);
-            color: #000;
-            padding: 10px 25px;
-            border-radius: 5px;
-            text-decoration: none;
-            font-weight: bold;
-            margin-top: 15px;
-        }
+        body { font-family: Tahoma, sans-serif; text-align: center; padding: 50px; background: #f4f4f9; }
+        .box { background: white; padding: 20px; border-radius: 15px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); display: inline-block; }
+        #preview { margin-top: 20px; max-width: 300px; display: none; border-radius: 10px; }
     </style>
 </head>
 <body>
 
-    <header>
-        <h1>کلوپ بازی‌های امیرعلی</h1>
-        <p>مجموعه‌ای از بازی‌های ساخته شده با عشق و کد</p>
-    </header>
+    <div class="box">
+        <h1>سلام امیرعلی!</h1>
+        <p>فایل خودت رو انتخاب کن:</p>
+        <input type="file" id="fileInput" accept="image/*">
+        <br>
+        <img id="preview" src="#" alt="پیش‌نمایش">
+    </div>
 
-    <main class="game-grid">
-        <!-- هر بازی یک کارت است، اینجا می‌تونی بازی‌هات رو اضافه کنی -->
-        <div class="game-card">
-            <h2>نام بازی اول</h2>
-            <p>توضیحات کوتاه درباره گیم‌پلی بازی</p>
-            <a href="game1.html" class="btn-play">اجرای بازی</a>
-        </div>
+    <script>
+        const fileInput = document.getElementById('fileInput');
+        const preview = document.getElementById('preview');
 
-        <div class="game-card">
-            <h2>نام بازی دوم</h2>
-            <p>توضیحات کوتاه درباره گیم‌پلی بازی</p>
-            <a href="game2.html" class="btn-play">اجرای بازی</a>
-        </div>
-    </main>
+        fileInput.addEventListener('change', function() {
+            const file = this.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    preview.setAttribute('src', e.target.result);
+                    preview.style.display = 'block';
+                }
+                reader.readAsDataURL(file);
+            }
+        });
+    </script>
 
 </body>
 </html>
