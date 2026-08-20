@@ -2,36 +2,136 @@
 <html lang="fa" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <title>سایت امیرعلی</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>پنل مدیریت امیرعلی</title>
     <style>
-        body { font-family: Tahoma, sans-serif; text-align: center; padding: 50px; background: #f4f4f9; }
-        .box { background: white; padding: 20px; border-radius: 15px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); display: inline-block; }
-        #preview { margin-top: 20px; max-width: 300px; display: none; border-radius: 10px; }
+        /* تم گیمینگ و مدرن */
+        body {
+            background-color: #0f172a;
+            color: #f8fafc;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background: #1e293b;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            width: 90%;
+            max-width: 500px;
+            text-align: center;
+            border: 1px solid #334155;
+        }
+
+        h1 { color: #38bdf8; margin-bottom: 1rem; }
+
+        /* استایل دکمه مدرن */
+        .file-input-wrapper {
+            position: relative;
+            overflow: hidden;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+
+        .btn-upload {
+            border: none;
+            color: white;
+            background-color: #38bdf8;
+            padding: 12px 30px;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-upload:hover { background-color: #0ea5e9; transform: scale(1.05); }
+
+        input[type="file"] {
+            position: absolute;
+            left: 0;
+            top: 0;
+            opacity: 0;
+            cursor: pointer;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* لیست فایل‌ها */
+        #fileList {
+            list-style: none;
+            padding: 0;
+            text-align: right;
+        }
+
+        .file-item {
+            background: #334155;
+            margin: 5px 0;
+            padding: 10px 15px;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .empty-msg { color: #94a3b8; font-size: 0.9rem; }
     </style>
 </head>
 <body>
 
-    <div class="box">
-        <h1>سلام امیرعلی!</h1>
-        <p>فایل خودت رو انتخاب کن:</p>
-        <input type="file" id="fileInput" accept="image/*">
-        <br>
-        <img id="preview" src="#" alt="پیش‌نمایش">
+    <div class="container">
+        <h1>پنل فایل‌ها</h1>
+        <p>فایل جدید را انتخاب کنید</p>
+        
+        <div class="file-input-wrapper">
+            <button class="btn-upload">➕ اضافه کردن فایل</button>
+            <input type="file" id="fileInput">
+        </div>
+
+        <div id="displayArea">
+            <ul id="fileList">
+                <li class="empty-msg">هیچ فایلی اضافه نشده است.</li>
+            </ul>
+        </div>
     </div>
 
     <script>
         const fileInput = document.getElementById('fileInput');
-        const preview = document.getElementById('preview');
+        const fileList = document.getElementById('fileList');
 
+        // تابع برای اضافه کردن فایل به لیست (شبیه‌سازی ذخیره سازی)
         fileInput.addEventListener('change', function() {
             const file = this.files[0];
             if (file) {
-                const reader = new FileReader();
-                reader.onload = function(e) {
-                    preview.setAttribute('src', e.target.result);
-                    preview.style.display = 'block';
-                }
-                reader.readAsDataURL(file);
+                // اگر اولین فایل بود، پیام خالی بودن را پاک کن
+                const emptyMsg = document.querySelector('.empty-msg');
+                if (emptyMsg) emptyMsg.remove();
+
+                // ایجاد المان جدید برای فایل
+                const li = document.createElement('li');
+                li.className = 'file-item';
+                li.innerHTML = `
+                    <span>📄 ${file.name}</span>
+                    <small style="color: #94a3b8;">${(file.size / 1024).toFixed(1)} KB</small>
+                `;
+
+                // اضافه کردن به لیست
+                fileList.appendChild(li);
+
+                // نکته فنی: در دنیای واقعی اینجا باید یک درخواست (Fetch) به سرور بفرستیم
+                console.log("فایل انتخاب شد و آماده ارسال است:", file.name);
             }
         });
     </script>
